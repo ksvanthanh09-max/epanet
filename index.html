@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Thực hành EPANET tính thủy lực chữa cháy qua video và file mẫu nhà xưởng. Đăng ký khóa học, nhận tài liệu qua email sau khi thanh toán.">
+<meta property="og:title" content="Thực hành EPANET tính thủy lực chữa cháy">
+<meta property="og:description" content="Video hướng dẫn + file mẫu nhà xưởng. Đăng ký, chuyển khoản, nhận tài liệu tự động qua email.">
+<meta property="og:type" content="website">
+<title>Thực hành EPANET tính thủy lực chữa cháy</title>
+<style>
+  :root{--ink:#171b22;--muted:#727c88;--line:#e1e4ea;--bg:#f6f4f1;--fire:#ce2529;--fire2:#ec411c;--ok:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:56px 28px;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+  a{color:inherit}
+  .course{width:100%;max-width:1200px;display:grid;grid-template-columns:48% 52%;overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 30px 65px -26px rgba(49,33,28,.33)}
+  .intro{display:flex;flex-direction:column;padding:52px 50px 42px;color:#fff;background:linear-gradient(145deg,#cf393b 0%,#ad2023 50%,#bd5a28 100%)}
+  .copyright{margin:0 0 24px;padding:10px 16px;border-radius:15px;background:rgba(255,255,255,.14);font-size:14px;font-weight:650;line-height:1.6}
+  h1{margin:0 0 20px;font-size:clamp(32px,3.35vw,44px);line-height:1.13;letter-spacing:-1.2px;font-weight:800}
+  .lead{margin:0;color:#ffe6e1;font-size:18px;font-weight:550;line-height:1.65}
+  .benefits{list-style:none;margin:32px 0 28px;padding:0;display:grid;gap:18px}
+  .benefits li{display:flex;align-items:flex-start;gap:15px;font-size:17px;font-weight:550;line-height:1.5}
+  .icon{flex:0 0 33px;height:33px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.17)}
+  .icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .fee{display:flex;align-items:baseline;gap:14px;margin:0 0 28px;color:#ffe6e1;font-size:15px}
+  .fee strong{font-size:29px;letter-spacing:-.7px;color:#fff}
+  .author{margin-top:auto;padding-top:19px;border-top:1px solid rgba(255,255,255,.24);color:#ffe6e1;font-size:15px;line-height:1.45}
+  .author strong{display:block;font-size:18px;color:#fff}
+  .author a{text-decoration:none;display:inline-block;margin-top:5px;font-size:14px}
+  .panel{min-width:0;padding:51px 50px 42px;background:#fff}
+  h2{font-size:28px;line-height:1.25;margin:0 0 7px;letter-spacing:-.6px}
+  .sub{margin:0 0 28px;color:var(--muted);font-size:17px;line-height:1.5}
+  label{display:block;font-size:15px;font-weight:650;margin:18px 0 6px}
+  .required{color:#d32429}
+  input{width:100%;min-width:0;padding:15px 18px;border:1px solid var(--line);border-radius:13px;background:#fafafa;color:var(--ink);font:inherit;font-size:17px;transition:border-color .15s,box-shadow .15s}
+  input::placeholder{color:#7a8089;opacity:1}
+  input:focus{outline:none;border-color:#d43c35;box-shadow:0 0 0 3px rgba(206,37,41,.12);background:#fff}
+  .hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(105deg,#cb2329,#ed411c);color:#fff;font:inherit;font-weight:750;font-size:18px;padding:15px 24px;border-radius:15px;text-decoration:none;text-align:center;box-shadow:0 10px 18px -7px rgba(195,37,40,.42);transition:filter .15s,transform .15s}
+  .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .btn:focus-visible,.copy:focus-visible,a:focus-visible{outline:3px solid #f29a70;outline-offset:4px}
+  .btn:disabled{opacity:.6;cursor:wait;transform:none}
+  #submitBtn{width:100%;margin-top:5px}
+  .err{color:#b91c1c;font-size:14px;min-height:20px;margin-top:8px}
+  .note{margin:16px 0 0;color:var(--muted);font-size:13px;line-height:1.65;text-align:center}
+  .privacy{margin-top:12px;font-size:12px}
+  .pay{display:none}
+  .qr{width:100%;max-width:270px;display:block;margin:0 auto 12px;border-radius:12px;border:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .row>span{color:var(--muted);flex-shrink:0}
+  .row b{text-align:right;overflow-wrap:anywhere}
+  .copy{border:1px solid var(--line);background:#f8f8f8;border-radius:8px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer;margin-left:6px}
+  .code{font-family:ui-monospace,Consolas,monospace;font-size:17px;color:var(--fire);letter-spacing:.04em}
+  .wait{display:flex;align-items:center;gap:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px;margin-top:16px;font-size:14px}
+  .spin{width:18px;height:18px;border:3px solid #fdba74;border-top-color:var(--fire);border-radius:50%;animation:s 1s linear infinite;flex:none}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .done{display:none;text-align:center;padding-top:50px}
+  .done .tick{width:64px;height:64px;border-radius:50%;background:#dcfce7;color:var(--ok);font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 15px}
+  .demo{border:1px dashed #d9c9c0;background:#fbf7f4;color:#82675b;border-radius:10px;padding:9px 12px;font-size:12px;margin-top:22px;line-height:1.5}
+  @media(max-width:1000px){body{padding:32px 24px}.intro,.panel{padding:38px 30px}.benefits li{font-size:16px}h1{font-size:37px}.sub{font-size:16px}}
+  @media(max-width:720px){body{padding:20px 16px;display:block}.course{grid-template-columns:1fr;border-radius:22px;max-width:560px;margin:auto}.intro,.panel{padding:30px 26px}h1{font-size:35px;letter-spacing:-.8px}.copyright{font-size:12px;margin-bottom:20px}.lead{font-size:16px}.benefits{margin:24px 0;gap:15px}.fee{margin-bottom:23px}h2{font-size:26px}.sub{margin-bottom:24px}.done{padding:20px 0}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="course" aria-labelledby="courseTitle">
+  <section class="intro">
+    <p class="copyright">&#128274; Tài liệu thuộc bản quyền Ks. Nguyễn Văn Thành</p>
+    <h1 id="courseTitle">Thực hành EPANET<br>tính thủy lực chữa cháy</h1>
+    <p class="lead">Dành cho người mới và các bạn đang tính toán, thẩm định PCCC, cần kiểm tra thủy lực hệ thống bằng một phần mềm uy tín. Thực hành với EPANET miễn phí giúp tiết kiệm chi phí đầu tư phần mềm.</p>
+    <ul class="benefits">
+      <li><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg></span><span>Video hướng dẫn từng bước: sprinkler, mạng vòng trong xưởng và mạng ngoài nhà.</span></li>
+      <li><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span><span>File EPANET mẫu (.inp) và tài liệu tóm tắt để thực hành theo bài giảng.</span></li>
+      <li><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span><span>Nhận link qua email sau khi thanh toán, mở video và tài liệu trên Google Drive.</span></li>
+    </ul>
+    <p class="fee">Học phí trọn bộ <strong id="priceText">100.000đ</strong></p>
+    <footer class="author"><strong>Nguyễn Văn Thành</strong>Chủ trì thiết kế &amp; tư vấn PCCC<br><a href="tel:0902933469">Hỗ trợ / Zalo: 0902933469</a></footer>
+  </section>
+  <section class="panel" id="dangky" aria-label="Đăng ký và thanh toán">
+    <form id="form" novalidate>
+      <h2>Đăng ký khóa học</h2>
+      <p class="sub" id="formIntro">Điền thông tin để nhận mã thanh toán. Ưu tiên dùng Gmail để mở tài liệu dễ nhất.</p>
+      <label for="name">Họ và tên <span class="required" aria-hidden="true">*</span></label>
+      <input id="name" autocomplete="name" placeholder="Nguyễn Văn A" maxlength="100" required>
+      <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+      <input id="email" type="email" autocomplete="email" placeholder="ban@gmail.com" maxlength="120" aria-describedby="emailHint" required>
+      <p class="hint" id="emailHint">Link tài liệu sẽ được gửi vào email này.</p>
+      <label for="phone">Số điện thoại / Zalo <span class="required" aria-hidden="true">*</span></label>
+      <input id="phone" type="tel" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="20" required>
+      <div class="err" id="err" role="alert" aria-live="polite"></div>
+      <button class="btn" id="submitBtn" type="submit">Tiếp tục thanh toán</button>
+      <p class="note" id="paymentNote">Thanh toán bằng chuyển khoản QR. Sau khi được xác nhận, link tài liệu sẽ tự động gửi qua email.</p>
+      <p class="note privacy">Thông tin dùng để xử lý đăng ký, cấp quyền tài liệu và hỗ trợ học viên.</p>
+    </form>
+      <div id="pendingSetup" style="display:none" role="status">
+        <h2>Đã nhận thông tin đăng ký</h2>
+        <p class="sub">Cảm ơn bạn đã quan tâm khóa học. Thanh toán trực tuyến đang được thiết lập.</p>
+        <p>Liên hệ Zalo <b>0902933469</b> để được hướng dẫn thanh toán và nhận tài liệu.</p>
+        <a class="btn" href="https://zalo.me/0902933469" target="_blank" rel="noopener">Liên hệ qua Zalo</a>
+      </div>
+      <!-- BƯỚC 2: THANH TOÁN -->
+      <div class="pay" id="pay">
+        <h3 style="margin:0 0 12px">Bước 2 · Quét mã để chuyển khoản</h3>
+        <img class="qr" id="qr" alt="Mã QR chuyển khoản">
+        <div class="row"><span>Ngân hàng</span><b id="bName"></b></div>
+        <div class="row"><span>Số tài khoản</span><b><span id="bAcc"></span><button class="copy" data-copy="bAcc">Chép</button></b></div>
+        <div class="row"><span>Chủ tài khoản</span><b id="bOwner"></b></div>
+        <div class="row"><span>Số tiền</span><b><span id="bAmt"></span><button class="copy" data-copy="bAmtRaw">Chép</button></b></div>
+        <div class="row"><span>Nội dung CK</span><b><span class="code" id="bCode"></span><button class="copy" data-copy="bCode">Chép</button></b></div>
+        <span id="bAmtRaw" hidden></span>
+        <div class="wait"><div class="spin"></div><div>Đang chờ xác nhận thanh toán… Giữ nguyên nội dung <b>đúng mã</b> ở trên.</div></div>
+        <button class="btn" id="demoPaid" style="display:none;width:100%;margin-top:12px;background:#4f46e5">Giả lập: đã chuyển khoản</button>
+      </div>
+
+      <!-- BƯỚC 3: XONG -->
+      <div class="done" id="done">
+        <div class="tick">✓</div>
+        <h3 style="margin:0 0 6px">Thanh toán thành công!</h3>
+        <p style="margin:0 0 16px;color:var(--muted)">Link tài liệu đã được gửi tới <b id="dEmail"></b>. Kiểm tra cả mục Quảng cáo/Spam nếu chưa thấy.</p>
+        <a class="btn" id="dLink" target="_blank" rel="noopener">Mở tài liệu ngay</a>
+  
+      </div>
+    <div id="demoBox" class="demo" style="display:none">Bản xem thử: mã thanh toán và trạng thái được giả lập. Chưa thể thanh toán thật trên trang này.</div>
+  </section>
+</main>
+<script>
+/* ================= CẤU HÌNH – SỬA Ở ĐÂY ================= */
+const CONFIG = {
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzgQu9DtWhR6nDAA0MhY7ViQq3IBh9ROeqJfVpH6b8L8yYJIAVhbbj9clOMLoMYoP2G/exec",              // dán URL Web App của Apps Script (…/exec). Để trống = xem thử khi mở tệp cục bộ
+  PRICE: 100000,               // phải trùng CFG.PRICE trong Code.gs
+  BANK_ID: "VPB",              // mã ngân hàng theo VietQR: VCB, MB, TCB, ACB, BIDV, ICB (VietinBank), VPB, TPB…
+  BANK_NAME: "VPBank",
+  ACCOUNT_NO: "AGBSP78IAUH",
+  ACCOUNT_NAME: "NGUYEN VAN THANH",
+  PAYMENTS_ENABLED: true,     // bật sau khi đã kết nối và kiểm thử webhook SePay
+  POLL_MS: 5000
+};
+/* ======================================================== */
+
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("vi-VN") + "đ";
+const HOSTED = typeof google !== "undefined" && google.script && google.script.run;
+const DEMO = !CONFIG.SCRIPT_URL && !HOSTED;
+
+function callHosted(method, payload) {
+  return new Promise((resolve, reject) => {
+    const runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+    if (method === "registerOrder") runner.registerOrder(payload);
+    else runner.getOrderStatus(payload);
+  });
+}
+$("priceText").textContent = fmt(CONFIG.PRICE);
+if (DEMO) $("demoBox").style.display = "block";
+const submitLabel = CONFIG.PAYMENTS_ENABLED || DEMO ? "Tiếp tục thanh toán" : "Đăng ký khóa học";
+$("submitBtn").textContent = submitLabel;
+if (!DEMO && !CONFIG.PAYMENTS_ENABLED) {
+  $("formIntro").textContent = "Để lại thông tin để được hướng dẫn đăng ký và nhận tài liệu. Ưu tiên dùng Gmail.";
+  $("paymentNote").textContent = "Thanh toán trực tuyến đang được thiết lập. Bạn có thể liên hệ Zalo 0902933469 để được hỗ trợ.";
+}
+
+let current = null, timer = null;
+
+$("form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const name = $("name").value.trim(), email = $("email").value.trim().toLowerCase(), phone = $("phone").value.trim();
+  if (name.length < 2) return showErr("Vui lòng nhập họ tên.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("Email chưa đúng định dạng.");
+  if (phone.replace(/\D/g, "").length < 9) return showErr("Số điện thoại chưa đúng.");
+  showErr("");
+  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Đang tạo đơn…";
+  try {
+    let res;
+    if (DEMO) {
+      await new Promise(r => setTimeout(r, 600));
+      res = { ok: true, code: "EPA" + Math.random().toString(36).slice(2, 8).toUpperCase(), amount: CONFIG.PRICE };
+    } else if (HOSTED) {
+      res = await callHosted("registerOrder", { name, email, phone });
+    } else {
+      const r = await fetch(CONFIG.SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "register", name, email, phone }) });
+      res = await r.json();
+    }
+    if (!res.ok) throw new Error(res.error || "Không tạo được đơn");
+    current = { ...res, email };
+    try { localStorage.setItem("epanet_order", JSON.stringify(current)); } catch (e) {}
+    if (res.status === "DA_THANH_TOAN") return showDone(res.link);
+    showPay();
+  } catch (e) {
+    showErr("Lỗi: " + e.message + ". Vui lòng thử lại hoặc liên hệ Zalo 0902933469.");
+  } finally { btn.disabled = false; btn.textContent = submitLabel; }
+});
+
+function showErr(t) { $("err").textContent = t; }
+
+function showPay() {
+  if (!DEMO && !CONFIG.PAYMENTS_ENABLED) {
+    $("form").style.display = "none";
+    $("pendingSetup").style.display = "block";
+    return;
+  }
+  const c = current;
+  $("form").style.display = "none"; $("pay").style.display = "block";
+  $("bName").textContent = CONFIG.BANK_NAME; $("bAcc").textContent = CONFIG.ACCOUNT_NO;
+  $("bOwner").textContent = CONFIG.ACCOUNT_NAME; $("bAmt").textContent = fmt(c.amount);
+  $("bAmtRaw").textContent = c.amount; $("bCode").textContent = c.code;
+  $("qr").src = "https://img.vietqr.io/image/" + CONFIG.BANK_ID + "-" + CONFIG.ACCOUNT_NO +
+                "-compact2.png?amount=" + encodeURIComponent(c.amount) +
+                "&addInfo=" + encodeURIComponent(c.code) +
+                "&accountName=" + encodeURIComponent(CONFIG.ACCOUNT_NAME);
+  if (DEMO) { $("demoPaid").style.display = "block"; return; }
+  clearInterval(timer);
+  timer = setInterval(checkStatus, CONFIG.POLL_MS);
+}
+
+async function checkStatus() {
+  try {
+    let s;
+    if (HOSTED) {
+      s = await callHosted("getOrderStatus", current.code);
+    } else {
+      const r = await fetch(CONFIG.SCRIPT_URL + "?action=status&code=" + encodeURIComponent(current.code));
+      s = await r.json();
+    }
+    if (s.ok && s.status === "DA_THANH_TOAN") { clearInterval(timer); showDone(s.link); }
+  } catch (e) { /* mạng chập chờn: thử lại lần sau */ }
+}
+
+function showDone(link) {
+  $("pendingSetup").style.display = "none";
+  $("form").style.display = "none"; $("pay").style.display = "none"; $("done").style.display = "block";
+  $("dEmail").textContent = current.email;
+  if (link) $("dLink").href = link; else $("dLink").style.display = "none";
+  try { localStorage.removeItem("epanet_order"); } catch (e) {}
+}
+
+$("demoPaid").addEventListener("click", () => showDone("#"));
+
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+  const t = $(b.dataset.copy).textContent;
+  navigator.clipboard?.writeText(t).then(() => { b.textContent = "Đã chép"; setTimeout(() => b.textContent = "Chép", 1500); });
+}));
+
+// Khách lỡ tải lại trang khi đang chờ thanh toán -> hiện lại mã QR cũ
+try {
+  const saved = JSON.parse(localStorage.getItem("epanet_order") || "null");
+  if (saved && saved.code) { current = saved; showPay(); }
+} catch (e) {}
+</script>
+</body>
+</html>
+
+
+
+
