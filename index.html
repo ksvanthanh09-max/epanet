@@ -108,7 +108,16 @@
         <div class="row"><span>Số tiền</span><b><span id="bAmt"></span><button class="copy" data-copy="bAmtRaw">Chép</button></b></div>
         <div class="row"><span>Nội dung CK</span><b><span class="code" id="bCode"></span><button class="copy" data-copy="bCode">Chép</button></b></div>
         <span id="bAmtRaw" hidden></span>
-        <div class="wait"><div class="spin"></div><div>Đang chờ xác nhận thanh toán… Giữ nguyên nội dung <b>đúng mã</b> ở trên.</div></div>
+        <div class="wait" id="waitBox"><div class="spin"></div><div>Đang chờ xác nhận thanh toán… Giữ nguyên nội dung <b>đúng mã</b> ở trên.</div></div>
+        <div id="pausedBox" style="display:none;margin-top:14px">
+          <p class="hint" style="margin:0 0 10px">Trang đã tạm dừng tự kiểm tra. Nếu bạn đã chuyển khoản, bấm nút dưới. Tài liệu vẫn được gửi vào email khi thanh toán được xác nhận.</p>
+          <button class="btn" id="recheckBtn" type="button" style="width:100%">Tôi đã chuyển khoản – kiểm tra lại</button>
+          <p class="hint" id="recheckMsg" style="margin:8px 0 0" role="status" aria-live="polite"></p>
+        </div>
+        <div id="expiredBox" style="display:none;margin-top:14px" role="alert">
+          <p style="margin:0 0 10px;color:#b42318;font-weight:650">Mã thanh toán này đã hết hạn (quá 48 giờ). Vui lòng đăng ký lại để nhận mã mới. Nếu bạn đã lỡ chuyển khoản vào mã cũ, tài liệu vẫn được gửi vào email, hoặc liên hệ Zalo 0902933469.</p>
+          <button class="btn" id="restartBtn" type="button" style="width:100%">Đăng ký lại</button>
+        </div>
         <button class="btn" id="demoPaid" style="display:none;width:100%;margin-top:12px;background:#4f46e5">Giả lập: đã chuyển khoản</button>
       </div>
 
@@ -217,9 +226,47 @@ function showPay() {
                 "&addInfo=" + encodeURIComponent(c.code) +
                 "&accountName=" + encodeURIComponent(CONFIG.ACCOUNT_NAME);
   if (DEMO) { $("demoPaid").style.display = "block"; return; }
-  clearInterval(timer);
-  timer = setInterval(checkStatus, CONFIG.POLL_MS);
+  startPolling();
 }
+
+// Chỉ tự kiểm tra trong 30 phút, sau đó dừng để không tốn hạn mức Apps Script
+const POLL_LIMIT_MS = 30 * 60 * 1000;
+let pollStart = 0;
+function startPolling() {
+  clearInterval(timer);
+  pollStart = Date.now();
+  $("waitBox").style.display = ""; $("pausedBox").style.display = "none";
+  checkStatus();
+  timer = setInterval(() => {
+    if (Date.now() - pollStart > POLL_LIMIT_MS) return pausePolling();
+    checkStatus();
+  }, CONFIG.POLL_MS);
+}
+function pausePolling() {
+  clearInterval(timer); timer = null;
+  $("waitBox").style.display = "none"; $("pausedBox").style.display = "block";
+}
+function showExpired() {
+  clearInterval(timer); timer = null;
+  $("waitBox").style.display = "none"; $("pausedBox").style.display = "none";
+  $("expiredBox").style.display = "block";
+  try { localStorage.removeItem("epanet_order"); } catch (e) {}
+}
+$("recheckBtn").addEventListener("click", async () => {
+  const b = $("recheckBtn"); b.disabled = true; $("recheckMsg").textContent = "Đang kiểm tra…";
+  const s = await checkStatus();
+  b.disabled = false;
+  if (s && s.ok && s.status === "CHO_THANH_TOAN") {
+    $("recheckMsg").textContent = "Chưa thấy thanh toán. Trang sẽ tự kiểm tra thêm 5 phút; ngân hàng đôi khi chậm vài phút.";
+    startPolling(); pollStart = Date.now() - POLL_LIMIT_MS + 5 * 60 * 1000;
+  } else if (!s) {
+    $("recheckMsg").textContent = "Mạng chập chờn, vui lòng thử lại.";
+  }
+});
+$("restartBtn").addEventListener("click", () => {
+  current = null;
+  $("expiredBox").style.display = "none"; $("pay").style.display = "none"; $("form").style.display = "";
+});
 
 async function checkStatus() {
   try {
@@ -231,7 +278,9 @@ async function checkStatus() {
       s = await r.json();
     }
     if (s.ok && s.status === "DA_THANH_TOAN") { clearInterval(timer); showDone(s.link); }
-  } catch (e) { /* mạng chập chờn: thử lại lần sau */ }
+    else if (s.ok && s.status === "HET_HAN") showExpired();
+    return s;
+  } catch (e) { return null; /* mạng chập chờn: thử lại lần sau */ }
 }
 
 function showDone(link) {
