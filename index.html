@@ -152,6 +152,15 @@ function callHosted(method, payload) {
 $("priceText").textContent = fmt(CONFIG.PRICE);
 if (DEMO) $("demoBox").style.display = "block";
 const submitLabel = CONFIG.PAYMENTS_ENABLED || DEMO ? "Tiếp tục thanh toán" : "Đăng ký khóa học";
+const emailHintDefault = $("emailHint").textContent;
+$("email").addEventListener("input", () => {
+  const v = $("email").value.trim().toLowerCase();
+  const notGmail = /@[^@\s]+\.[^@\s]+$/.test(v) && !/@(gmail|googlemail)\.com$/.test(v);
+  $("emailHint").textContent = notGmail
+    ? "Video xem qua Google Drive. Nên dùng Gmail để được cấp quyền tự động."
+    : emailHintDefault;
+  $("emailHint").style.color = notGmail ? "#b45309" : "";
+});
 $("submitBtn").textContent = submitLabel;
 if (!DEMO && !CONFIG.PAYMENTS_ENABLED) {
   $("formIntro").textContent = "Để lại thông tin để được hướng dẫn đăng ký và nhận tài liệu. Ưu tiên dùng Gmail.";
